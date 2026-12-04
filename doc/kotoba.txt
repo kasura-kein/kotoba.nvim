@@ -1,0 +1,85 @@
+*kotoba.txt*   Japanese language learning plugin
+
+Author:  Kein Kasura
+License: MIT
+
+==============================================================================
+CONTENTS                                                      *kotoba-contents*
+
+    1. Introduction ............................ |kotoba-introduction|
+    2. Requirements ............................ |kotoba-requirements|
+    3. Setup ................................... |kotoba-setup|
+    4. Commands ................................ |kotoba-commands|
+    5. Configuration ........................... |kotoba-config|
+
+==============================================================================
+1. INTRODUCTION                                           *kotoba-introduction*
+
+*kotoba.nvim* integrates local `dictd` dictionaries into Neovim for fast,
+offline Japanese word and kanji lookups, with optional `fcitx5` support.
+
+==============================================================================
+2. REQUIREMENTS                                           *kotoba-requirements*
+
+- Neovim 0.12 or newer
+- `dictd` daemon and `dict` CLI tool installed with dictionaries
+- `fcitx5-remote` (optional, for automatic IME switching)
+
+==============================================================================
+3. SETUP                                                         *kotoba-setup*
+
+Install using `vim.pack` and call `setup()` in your `init.lua`: >lua
+
+    vim.pack.add({
+      { src = "https://github.com/kasura-kein/kotoba.nvim" },
+      -- optional but recomended for better japanese word segmenter
+      { src = "https://github.com/sirasagi62/tinysegmenter.nvim.git" },
+    })
+
+    require("kotoba").setup()
+<
+
+==============================================================================
+4. COMMANDS                                                   *kotoba-commands*
+
+                                                                *:KBDict*
+:KBDict [word] [dict=<name>]
+    Look up {word} using `dictd`. If {word} is omitted, looks up the word
+    under the cursor. To set a specific dictionary pass {dict=name} or
+    leave {dict=} empty to bypass default_dict config.
+
+==============================================================================
+5. CONFIGURATION                                                *kotoba-config*
+
+Pass a table of options to `require("kotoba").setup({opts})`: >lua
+
+    require("kotoba").setup({
+      dictd = {
+        tinysegments = true,    -- use tinysegments if it's installed
+        default_dict = nil,     -- default lookup dictionary
+        hightlight = true,      -- hightlight search text
+        -- floating window appearance
+        preview = {
+          border = 'rounded',
+          focus_id = 'KBLookup',
+          max_width = 80,
+          max_height = 25,
+          focus = true,         -- auto focus preview window
+        },
+        keymaps = {
+          search = nil,         -- search word under cursor / region
+          close = '<leader>q',  -- close preview
+        },
+      },
+      ime = {
+        -- auto deactivate IME when returning to normal mode
+        auto_switch = true,
+        -- keep ime off if it was manually switched on insert mode
+        keep_insert_state = true,
+      },
+    })
+<
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
+
