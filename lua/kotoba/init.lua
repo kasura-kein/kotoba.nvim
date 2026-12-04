@@ -37,18 +37,4 @@ function M.setup(opts)
     end
 end
 
-vim.keymap.set("n", "gd", function()
-    local line = vim.api.nvim_get_current_line()
-    -- Extract #anchor-name from [text](#anchor-name)
-    local anchor = line:match("%(#([^%)]+)%)")
-    if anchor then
-        -- Convert hyphens to flexible whitespace/punctuation pattern and jump
-        local pattern = "^#\\+\\s*" .. anchor:gsub("%-", "[%%s%%p]+")
-        vim.fn.search(pattern, "w")
-    else
-        -- Fall back to normal gf if it's a file link
-        vim.cmd("normal! gf")
-    end
-end, { buffer = true, desc = "Follow Markdown heading or file link" })
-
 return M
